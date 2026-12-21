@@ -1,0 +1,245 @@
+/* Unified glassmorphism styles for on-foot HUD, crosshair, shops, dialogue, inventory & phone. */
+
+.money-pill {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  color: #6ee7b7;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.fuel-row {
+  margin-top: 2px;
+}
+.fuel-fill {
+  background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e);
+}
+
+#crosshair {
+  position: fixed;
+  top: 50%; left: 50%;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 16;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+#crosshair.active {
+  width: 14px; height: 14px;
+  background: rgba(255, 122, 47, 0.35);
+  border: 2px solid #ff7a2f;
+}
+
+#interact-prompt {
+  position: fixed;
+  bottom: 132px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 15, 24, 0.86);
+  border: 1px solid rgba(255, 122, 47, 0.65);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  padding: 9px 18px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 18;
+}
+
+#onfoot-hud {
+  position: fixed;
+  right: 18px; bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 15;
+}
+.needs-panel {
+  width: 210px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hp-fill { background: linear-gradient(90deg, #dc2626, #f43f5e); }
+.stam-fill { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
+.hung-fill { background: linear-gradient(90deg, #d97706, #facc15); }
+
+#hotbar {
+  position: fixed;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 16;
+}
+.hotbar-slot {
+  position: relative;
+  width: 52px; height: 52px;
+  border-radius: 10px;
+  background: rgba(12, 18, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.hotbar-slot.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 122, 47, 0.45);
+}
+.hotbar-slot canvas { width: 100%; height: 100%; display: block; }
+.hotbar-qty {
+  position: absolute;
+  right: 3px; bottom: 2px;
+  font-size: 10px; font-weight: 800;
+  color: #fff; text-shadow: 0 1px 3px #000;
+}
+
+.modal-card {
+  width: min(640px, 94vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: rgba(13, 19, 30, 0.94);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.tab-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tab-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.shop-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.shop-row canvas { width: 42px; height: 42px; border-radius: 6px; flex-shrink: 0; }
+.shop-info { flex: 1; font-size: 13px; }
+.shop-info small { display: block; color: var(--muted); font-size: 11px; }
+.shop-price { font-weight: 800; color: #6ee7b7; font-size: 13px; min-width: 58px; text-align: right; }
+.qty-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff; border: none; border-radius: 6px;
+  width: 26px; height: 26px; font-weight: 800; cursor: pointer;
+}
+.shop-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.shop-error { color: #fb7185; font-size: 12px; font-weight: 700; min-height: 16px; margin-top: 6px; }
+
+.dialogue-box {
+  width: min(640px, 94vw);
+  position: fixed;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  background: rgba(11, 17, 27, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+  z-index: 40;
+}
+#dlg-portrait {
+  width: 92px; height: 92px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+.dlg-body { flex: 1; }
+.dlg-meta { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+.dlg-meta strong { font-size: 16px; }
+.dlg-meta span { font-size: 11px; color: var(--muted); }
+.dlg-meta .friend { margin-left: auto; color: #f472b6; font-weight: 700; }
+#dlg-text { font-size: 14px; line-height: 1.45; margin-bottom: 10px; }
+#dlg-choices { display: flex; flex-wrap: wrap; gap: 7px; }
+.dlg-choice-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.dlg-choice-btn:hover { background: rgba(255, 122, 47, 0.28); border-color: var(--accent); }
+
+.phone-card {
+  width: min(300px, 90vw);
+  background: #0b1220;
+  border: 2px solid #334155;
+  border-radius: 26px;
+  padding: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+.phone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.phone-app-btn {
+  padding: 18px 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+}
+.phone-app-btn:hover { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; }
+.quest-tracker {
+  font-size: 11px;
+  color: #7dd3fc;
+  margin-top: 4px;
+  font-weight: 700;
+}
+.start-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apex Horizon — Open-World Driving &amp; Life Simulator</title>
+    <script type="module" crossorigin src="/assets/index-FoWHGqV2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DAsPscX4.css">
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Start Screen Overlay -->
+    <div id="start-screen" class="overlay">
+      <div class="start-card">
+        <div class="brand-badge">OPEN-WORLD SIMULATOR</div>
+        <h1 class="game-title">APEX <span>HORIZON</span></h1>
+        <p class="game-subtitle">
+          Drive the valley, walk into 7 real town shops, meet NPCs, take delivery &amp; taxi jobs, customize your ride &amp; wardrobe.
+        </p>
+        <div class="start-actions">
+          <button id="continue-btn" class="primary-btn hidden">CONTINUE</button>
+          <button id="start-btn" class="primary-btn">NEW GAME</button>
+        </div>
+
+        <div class="controls-grid">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move / Drive</div>
+          <div><kbd>E</kbd> / Click Enter / Interact</div>
+          <div><kbd>Shift</kbd> Sprint / Nitro</div>
+          <div><kbd>Space</kbd> Jump / Handbrake</div>
+          <div><kbd>I</kbd> / <kbd>Tab</kbd> Inventory</div>
+          <div><kbd>N</kbd> Phone &amp; Jobs</div>
+          <div><kbd>T</kbd> Call Car</div>
+          <div><kbd>V</kbd> / <kbd>C</kbd> Camera View</div>
+          <div><kbd>B</kbd> Car Paint</div>
+          <div><kbd>M</kbd> Full Map (Click WP)</div>
+          <div><kbd>P</kbd> Rain · <kbd>O</kbd> Fog</div>
+          <div><kbd>L</kbd> Lights · <kbd>H</kbd> Horn</div>
+          <div><kbd>R</kbd> Reset · <kbd>Bksp</kbd> Respawn</div>
+          <div><kbd>F3</kbd> Debug · <kbd>Esc</kbd> Pause</div>
+        </div>
+        <p class="gamepad-note">Gamepad supported (RT gas, LT/LB brake, left stick steer).</p>
+      </div>
+    </div>
+
+    <!-- Pause / Graphics & Controls Settings Menu -->
+    <div id="pause-menu" class="overlay hidden">
+      <div class="pause-card">
+        <h2>PAUSED</h2>
+        <div class="setting-group">
+          <label for="quality-select">Graphics Quality Preset</label>
+          <select id="quality-select">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high" selected>High (Default)</option>
+            <option value="ultra">Ultra</option>
+          </select>
+        </div>
+
+        <div class="setting-toggles" id="gfx-toggles">
+          <label class="toggle-item"><input type="checkbox" data-flag="csm" checked /> CSM Shadows</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="ibl" checked /> Live Sky IBL</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="clouds" checked /> Vol. Clouds</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="godRays" checked /> God Rays</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="smaa" checked /> SMAA Anti-Alias</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="bloom" checked /> Bloom</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="gtao" checked /> GTAO</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="grading" checked /> Grading/Grain</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="speedFx" checked /> Speed Blur/CA</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="dof" checked /> Subtle DoF</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="heatHaze" /> Heat Haze</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="planarWater" checked /> Water Reflect</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="grass" checked /> Wind Grass</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="rearMirror" checked /> Rear Mirror</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="volumetricLights" checked /> Beam Cones</label>
+          <label class="toggle-item"><input type="checkbox" data-flag="dynRes" checked /> Dynamic Res</label>
+        </div>
+
+        <div class="setting-toggles">
+          <label class="toggle-item"><input type="checkbox" id="toggle-fps" /> Debug (F3)</label>
+          <label class="toggle-item"><input type="checkbox" id="toggle-inverty" /> Invert-Y Look</label>
+          <label class="toggle-item"><input type="checkbox" id="toggle-mousesteer" /> Mouse Steering</label>
+        </div>
+
+        <div class="setting-group">
+          <label for="mouse-sens">Mouse Sensitivity <span id="mouse-sens-val">1.0x</span></label>
+          <input type="range" id="mouse-sens" min="0.3" max="2.5" step="0.1" value="1.0" />
+        </div>
+
+        <div class="setting-group">
+          <label for="time-slider">Time of Day <span id="time-slider-val">09:30</span></label>
+          <input type="range" id="time-slider" min="0" max="1" step="0.002" value="0.3958" />
+        </div>
+
+        <div class="setting-group">
+          <label for="vol-master">Master Volume <span id="vol-master-val">70%</span></label>
+          <input type="range" id="vol-master" min="0" max="1" step="0.01" value="0.7" />
+        </div>
+        <div class="setting-group">
+          <label for="vol-engine">Engine Volume <span id="vol-engine-val">80%</span></label>
+          <input type="range" id="vol-engine" min="0" max="1" step="0.01" value="0.8" />
+        </div>
+        <div class="setting-group">
+          <label for="vol-sfx">SFX &amp; Ambient <span id="vol-sfx-val">75%</span></label>
+          <input type="range" id="vol-sfx" min="0" max="1" step="0.01" value="0.75" />
+        </div>
+
+        <div class="pause-actions">
+          <button id="resume-btn" class="primary-btn">RESUME</button>
+          <button id="save-btn" class="secondary-btn">SAVE</button>
+          <button id="respawn-btn" class="secondary-btn">RESPAWN</button>
+          <button id="reset-save-btn" class="secondary-btn">RESET SAVE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full World Map Overlay (M) -->
+    <div id="full-map-overlay" class="overlay hidden">
+      <div class="map-card">
+        <div class="map-header">
+          <span>WORLD MAP · Click to set waypoint</span>
+          <button id="close-map-btn" class="icon-btn">ESC / M</button>
+        </div>
+        <canvas id="full-map-canvas" width="620" height="620"></canvas>
+      </div>
+    </div>
+
+    <!-- Shop / Garage / Dealership / Bank Modal -->
+    <div id="shop-overlay" class="overlay hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="shop-title">SHOP</h3>
+          <button id="shop-close-btn" class="icon-btn">ESC</button>
+        </div>
+        <div id="shop-tabs" class="tab-row"></div>
+        <div id="shop-list" class="shop-list"></div>
+        <div id="shop-error" class="shop-error"></div>
+        <div class="shop-footer">
+          <span id="shop-total" class="mono"></span>
+          <button id="shop-buy-btn" class="primary-btn">BUY CART</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inventory Modal (I / Tab) -->
+    <div id="inv-overlay" class="overlay hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>INVENTORY</h3>
+          <button id="inv-close-btn" class="icon-btn">ESC / I</button>
+        </div>
+        <div id="inv-list" class="shop-list"></div>
+      </div>
+    </div>
+
+    <!-- Phone UI Modal (N) -->
+    <div id="phone-overlay" class="overlay hidden">
+      <div class="phone-card">
+        <div class="modal-head">
+          <strong>APEX PHONE</strong>
+          <button id="phone-close-btn" class="icon-btn">ESC / N</button>
+        </div>
+        <div id="phone-body"></div>
+      </div>
+    </div>
+
+    <!-- NPC Dialogue Overlay -->
+    <div id="dialogue-overlay" class="dialogue-box hidden">
+      <canvas id="dlg-portrait" width="96" height="96"></canvas>
+      <div class="dlg-body">
+        <div class="dlg-meta">
+          <strong id="dlg-name">NPC</strong>
+          <span id="dlg-role">Role</span>
+          <span id="dlg-friend" class="friend"></span>
+        </div>
+        <div id="dlg-text">Hello!</div>
+        <div id="dlg-choices"></div>
+      </div>
+    </div>
+
+    <!-- In-Game HUD -->
+    <div id="hud" class="hidden">
+      <div id="crosshair" class="hidden"></div>
+      <div id="interact-prompt" class="hidden">E — Interact</div>
+      <div id="hotbar" class="hidden"></div>
+
+      <div class="hud-top-left">
+        <div class="hud-panel objective-panel">
+          <div class="obj-row">
+            <span class="obj-label">CHECKPOINT</span>
+            <span id="hud-score" class="obj-value accent">0 PTS</span>
+          </div>
+          <div class="obj-stats">
+            <div><span class="mini-label">DIST</span><span id="hud-cp-dist" class="mono">0 m</span></div>
+            <div><span class="mini-label">TIME</span><span id="hud-cp-timer" class="mono">45.0s</span></div>
+            <div><span class="mini-label">DONE</span><span id="hud-cp-count" class="mono">0</span></div>
+          </div>
+          <div id="hud-quest-text" class="quest-tracker">Press N for Jobs</div>
+        </div>
+        <div id="hud-fps" class="hud-panel fps-badge hidden">60 FPS · 100% · 0 calls</div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="hud-panel clock-panel">
+          <span id="hud-money" class="money-pill mono">$500</span>
+          <span id="hud-clock" class="mono">09:30</span>
+          <span id="hud-surface" class="surface-pill">ROAD</span>
+        </div>
+        <div class="status-pills">
+          <span id="pill-lights" class="pill active">LIGHTS</span>
+          <span id="pill-rain" class="pill">RAIN</span>
+          <span id="pill-fog" class="pill">FOG</span>
+          <span id="pill-cam" class="pill active">CHASE</span>
+        </div>
+      </div>
+
+      <div id="hud-toast" class="toast hidden"></div>
+
+      <div class="minimap-wrap">
+        <canvas id="minimap-canvas" width="190" height="190"></canvas>
+        <div class="minimap-north">N</div>
+      </div>
+
+      <!-- Car Driving Cluster -->
+      <div id="car-hud" class="hud-bottom-right">
+        <div class="cluster-panel">
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 180 120" class="speed-arc-svg">
+              <path d="M 20 105 A 70 70 0 1 1 160 105" class="arc-bg" />
+              <path d="M 20 105 A 70 70 0 1 1 160 105" id="hud-rpm-arc" class="arc-rpm" />
+            </svg>
+            <div class="speed-readout">
+              <div id="hud-speed" class="speed-num mono">0</div>
+              <div class="speed-unit">KM/H</div>
+            </div>
+            <div id="hud-gear" class="gear-badge mono">1</div>
+          </div>
+          <div class="bars-wrap">
+            <div class="bar-row"><span>RPM</span><div class="bar-track"><div id="hud-rpm-bar" class="bar-fill rpm-fill"></div></div></div>
+            <div class="bar-row"><span>NITRO</span><div class="bar-track"><div id="hud-nitro-bar" class="bar-fill nitro-fill"></div></div></div>
+            <div class="bar-row fuel-row"><span>FUEL</span><div class="bar-track"><div id="hud-fuel-bar" class="bar-fill fuel-fill"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- On-Foot Needs Cluster -->
+      <div id="onfoot-hud" class="hidden">
+        <div class="needs-panel">
+          <div class="bar-row"><span>HP</span><div class="bar-track"><div id="hud-hp-bar" class="bar-fill hp-fill"></div></div></div>
+          <div class="bar-row"><span>STAM</span><div class="bar-track"><div id="hud-stam-bar" class="bar-fill stam-fill"></div></div></div>
+          <div class="bar-row"><span>FOOD</span><div class="bar-track"><div id="hud-hung-bar" class="bar-fill hung-fill"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
